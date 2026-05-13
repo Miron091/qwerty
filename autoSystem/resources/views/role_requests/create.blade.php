@@ -1,0 +1,33 @@
+@extends('layouts.app')
+
+@section('content')
+    <div class="px-4 py-5 sm:p-6">
+        <h3 class="text-lg text-grey-900">Запрос на повышение прав:</h3>
+{{--        @if($hasPending)--}}
+{{--            <div class="mt-4 bg-yellow-700 ">--}}
+{{--                Ваша заявка пока ещё в очереди на обработку...Дождитесь решения администратора!--}}
+{{--            </div>--}}
+{{--        @else--}}
+            <form action="{{ route('role_requests.store') }} " method="POST" class="mt-5">
+                @csrf
+                <div class="mb-4">
+                    <label for="requested_role" class="font-medium text-red-700">Роль:</label>
+                    <select name="requested_role" id="requested_role" class="border-black-300 rounded-md block mt-1">
+                        <option value="author">Author (creating new Posts)</option>
+                        <option value="editor">Editor (edit all posts)</option>
+                    </select>
+                </div>
+
+                <div class="mb-4">
+                    <label for="" class="text-sm text-black-700"> Обоснование запроса:
+                        <textarea name="reason" id="reason" rows="4" class="mt-1 w-full border-pink-200">Почему ты достойный кандидат для получения этих прав?</textarea>
+                    </label>
+                </div>
+
+                <button type="submit" class="inline-flex py-2 px-4 border text-white bg-green-900">
+                    Отправить запрос!
+                </button>
+            </form>
+{{--        @endif--}}
+    </div>
+@endsection
